@@ -1,0 +1,209 @@
+{% extends 'layout.html' %} {% block body %}
+
+<style>
+  html body {
+    background-color: #f5f7fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .form-container-pro {
+    width: 400px;
+    margin: 2rem auto;
+    padding: 35px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.08),
+      0 6px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .form-container-pro::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+  }
+  
+  .form-control-pro {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 15px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    margin-bottom: 1.5rem;
+    font-size: 15px;
+  }
+  
+  .form-control-pro:focus {
+    background: white;
+    border-color: #4facfe;
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+    outline: none;
+  }
+  
+  .form-label-pro {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #495057;
+    display: block;
+  }
+  
+  .btn-pro {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    font-weight: 600;
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+  }
+  
+  .btn-pro:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+  }
+  
+  .btn-pro:active {
+    transform: translateY(0);
+  }
+  
+  .title-pro {
+    text-align: center;
+    margin: 0 0 2.5rem 0;
+    color: #343a40;
+    font-weight: 700;
+    font-size: 24px;
+    position: relative;
+    padding-bottom: 15px;
+  }
+  
+  .title-pro::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+    margin: 15px auto 0;
+    border-radius: 2px;
+  }
+  
+  select.form-control-pro {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+  }
+</style>
+
+<!--Form Section-->
+<div class="form-container-pro">
+  <h2 class="title-pro">
+    Find the Perfect Crop for Your Farm
+  </h2>
+
+  <form method="POST" action="{{ url_for('crop_prediction') }}">
+    <div class="form-group">
+      <label for="Nitrogen" class="form-label-pro">Nitrogen Content</label>
+      <input
+        type="number"
+        class="form-control form-control-pro"
+        id="Nitrogen"
+        name="nitrogen"
+        placeholder="e.g. 50 ppm"
+        required
+      />
+    </div>
+    
+    <div class="form-group">
+      <label for="Phosphorous" class="form-label-pro">Phosphorous Content</label>
+      <input
+        type="number"
+        class="form-control form-control-pro"
+        id="Phosphorous"
+        name="phosphorous"
+        placeholder="e.g. 50 ppm"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="Pottasium" class="form-label-pro">Potassium Content</label>
+      <input
+        type="number"
+        class="form-control form-control-pro"
+        id="Pottasium"
+        name="pottasium"
+        placeholder="e.g. 50 ppm"
+        required
+      />
+    </div>
+    
+    <div class="form-group">
+      <label for="ph" class="form-label-pro">Soil pH Level</label>
+      <input
+        type="number"
+        step="0.01"
+        class="form-control form-control-pro"
+        id="ph"
+        name="ph"
+        placeholder="e.g. 6.5"
+        required
+      />
+    </div>
+    
+    <div class="form-group">
+      <label for="Rainfall" class="form-label-pro">Annual Rainfall (mm)</label>
+      <input
+        type="number"
+        step="0.01"
+        class="form-control form-control-pro"
+        id="Rainfall"
+        name="rainfall"
+        placeholder="e.g. 1200.50"
+        required
+      />
+    </div>
+    
+    <div class="form-group">
+      <label for="State" class="form-label-pro">State</label>
+      <select
+        onchange="print_city('state', this.selectedIndex);"
+        id="sts"
+        name="stt"
+        class="form-control form-control-pro"
+        required
+      ></select>
+      
+      <label for="City" class="form-label-pro" style="margin-top: 1rem;">City</label>
+      <select
+        id="state"
+        class="form-control form-control-pro"
+        name="city"
+        required
+      ></select>
+      <script language="javascript">
+        print_state("sts");
+      </script>
+    </div>
+
+    <button type="submit" class="btn-pro">
+      Analyze Soil & Predict
+    </button>
+  </form>
+</div>
+
+{% endblock %}

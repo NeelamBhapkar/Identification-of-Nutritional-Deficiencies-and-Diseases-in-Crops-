@@ -1,0 +1,86 @@
+{% extends 'layout.html' %} {% block body %}
+
+<style>
+  .result-container {
+    max-width: 600px;
+    margin: 8rem auto;
+    padding: 2rem;
+  }
+  
+  .result-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 6px solid #4facfe;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  }
+  
+  .result-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #343a40;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+  
+  .crop-name {
+    color: #28a745;
+    font-style: normal;
+    text-transform: capitalize;
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: rgba(40, 167, 69, 0.1);
+    border-radius: 4px;
+  }
+  
+  .decoration-line {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    margin: 1.5rem auto;
+    border-radius: 2px;
+  }
+  
+  .recommendation-text {
+    font-size: 1.1rem;
+    color: #6c757d;
+    margin-top: 1.5rem;
+    line-height: 1.6;
+  }
+  
+  @media (max-width: 768px) {
+    .result-container {
+      margin: 4rem auto;
+      padding: 1rem;
+    }
+    
+    .result-title {
+      font-size: 1.8rem;
+    }
+  }
+</style>
+
+<div class="result-container">
+  <div class="result-card">
+    <h1 class="result-title">
+      You should grow <span class="crop-name">{{ prediction }}</span> in your farm
+    </h1>
+    
+    <div class="decoration-line"></div>
+    
+    <p class="recommendation-text">
+      Based on your soil analysis and environmental conditions, 
+      <span class="crop-name">{{ prediction }}</span> appears to be the most 
+      suitable crop for optimal growth and yield.
+    </p>
+  </div>
+</div>
+
+{% endblock %}

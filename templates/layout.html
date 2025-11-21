@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>{{ title }}</title>
+	<link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico') }}"/>
+
+	<!-- for-mobile-apps -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta charset="utf-8">
+	<meta name="keywords" content="Agro Harvest Responsive web template, Bootstrap Web Templates, Flat Web Templates, Android Compatible web template, 
+Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, SonyEricsson, Motorola web design" />
+
+	<style>
+		:root {
+			--primary-color: #4CAF50;
+			--secondary-color: #2E7D32;
+			--accent-color: #8BC34A;
+			--dark-color: #1B5E20;
+			--light-color: #C8E6C9;
+			--shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+		}
+
+		html {
+			font-size: 1rem;
+			scroll-behavior: smooth;
+		}
+
+		body {
+			font-family: 'Thasadith', sans-serif;
+			background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+		}
+
+		@media (min-width: 576px) {
+			html {
+				font-size: 1.25rem;
+			}
+		}
+
+		@media (min-width: 768px) {
+			html {
+				font-size: 1.5rem;
+			}
+		}
+
+		@media (min-width: 992px) {
+			html {
+				font-size: 1.75rem;
+			}
+		}
+
+		@media (min-width: 1200px) {
+			html {
+				font-size: 1rem;
+			}
+
+			h1 {
+				font-size: 1.7rem;
+			}
+
+			h2 {
+				font-size: 1.6rem;
+			}
+		}
+
+		header {
+			background-color: rgba(30, 30, 30, 1);
+			margin-top: 0rem;
+			display: block;
+		}
+
+		/* 3D Navigation */
+		.navbar {
+			box-shadow: var(--shadow);
+			background: linear-gradient(145deg, var(--dark-color), var(--secondary-color)) !important;
+			padding: 0.5rem 1rem;
+		}
+
+		.navbar-brand img {
+			transition: transform 0.3s ease;
+		}
+
+		.navbar-brand:hover img {
+			transform: scale(1.1) rotate(5deg);
+		}
+
+		.nav-item {
+			margin: 0 0.5rem;
+			position: relative;
+		}
+
+		.nav-link {
+			color: white !important;
+			font-weight: 500;
+			padding: 0.5rem 1rem !important;
+			border-radius: 4px;
+			transition: all 0.3s ease;
+			position: relative;
+			z-index: 1;
+		}
+
+		.nav-link::before {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(255, 255, 255, 0.1);
+			border-radius: 4px;
+			transform: scaleY(0);
+			transform-origin: bottom;
+			transition: transform 0.3s ease;
+			z-index: -1;
+		}
+
+		.nav-link:hover::before {
+			transform: scaleY(1);
+		}
+
+		.nav-link.active {
+			background: rgba(255, 255, 255, 0.2);
+			box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+		}
+
+		/* 3D Card Effects */
+		.card-3d {
+			transition: all 0.3s ease;
+			border: none;
+			border-radius: 10px;
+			overflow: hidden;
+			box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+			background: white;
+			transform-style: preserve-3d;
+			perspective: 1000px;
+		}
+
+		.card-3d:hover {
+			transform: translateY(-10px) rotateX(5deg);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+		}
+
+		.card-3d .card-body {
+			transform: translateZ(30px);
+		}
+
+		/* 3D Button Effects */
+		.btn-3d {
+			position: relative;
+			border: none;
+			box-shadow: 0 4px 0 var(--secondary-color);
+			transition: all 0.1s ease;
+			border-radius: 5px;
+		}
+
+		.btn-3d:active {
+			transform: translateY(4px);
+			box-shadow: 0 0 0 var(--secondary-color);
+		}
+
+		.btn-3d:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 6px 0 var(--secondary-color);
+		}
+
+		/* Footer with 3D effect */
+		footer {
+			background: linear-gradient(145deg, var(--dark-color), var(--secondary-color));
+			color: white;
+			position: relative;
+			overflow: hidden;
+			margin-top: auto;
+		}
+
+		footer::before {
+			content: '';
+			position: absolute;
+			top: -50px;
+			left: 0;
+			width: 100%;
+			height: 100px;
+			background: white;
+			transform: skewY(-3deg);
+			z-index: 1;
+		}
+
+		.logo2 a {
+			color: white;
+			font-weight: 700;
+			font-size: 2rem;
+			text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+			transition: all 0.3s ease;
+		}
+
+		.logo2 a:hover {
+			text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+			transform: scale(1.05);
+		}
+
+		/* Move top button with 3D effect */
+		.move-top {
+			position: fixed;
+			bottom: 30px;
+			right: 30px;
+			width: 50px;
+			height: 50px;
+			background: var(--primary-color);
+			color: white;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 4px 0 var(--secondary-color);
+			transition: all 0.3s ease;
+			z-index: 1000;
+		}
+
+		.move-top::before {
+			content: '↑';
+			font-size: 1.5rem;
+		}
+
+		.move-top:hover {
+			transform: translateY(-5px) scale(1.1);
+			box-shadow: 0 8px 0 var(--secondary-color);
+		}
+
+		/* Animated background elements */
+		.bg-element {
+			position: absolute;
+			border-radius: 50%;
+			background: rgba(255, 255, 255, 0.1);
+			z-index: -1;
+		}
+
+		/* Form elements with depth */
+		.form-control {
+			border-radius: 5px;
+			border: 1px solid #ddd;
+			box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+			transition: all 0.3s ease;
+		}
+
+		.form-control:focus {
+			border-color: var(--accent-color);
+			box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25), inset 0 2px 5px rgba(0, 0, 0, 0.1);
+			transform: translateY(-2px);
+		}
+
+		/* Responsive adjustments */
+		@media (max-width: 768px) {
+			.navbar-collapse {
+				background: rgba(30, 30, 30, 0.95);
+				padding: 1rem;
+				border-radius: 5px;
+				box-shadow: var(--shadow);
+			}
+		}
+	</style>
+	<script>
+		addEventListener("load", function () {
+			setTimeout(hideURLbar, 0);
+		}, false);
+
+		function hideURLbar() {
+			window.scrollTo(0, 1);
+		}
+
+		// Add floating background elements
+		document.addEventListener('DOMContentLoaded', function() {
+			const container = document.body;
+			for (let i = 0; i < 10; i++) {
+				const element = document.createElement('div');
+				element.classList.add('bg-element');
+				
+				const size = Math.random() * 100 + 50;
+				const posX = Math.random() * 100;
+				const posY = Math.random() * 100;
+				const opacity = Math.random() * 0.1 + 0.05;
+				const animationDuration = Math.random() * 20 + 10;
+				
+				element.style.width = `${size}px`;
+				element.style.height = `${size}px`;
+				element.style.left = `${posX}%`;
+				element.style.top = `${posY}%`;
+				element.style.opacity = opacity;
+				element.style.animation = `float ${animationDuration}s infinite ease-in-out alternate`;
+				
+				container.appendChild(element);
+			}
+		});
+
+		// Add animation for background elements
+		const style = document.createElement('style');
+		style.textContent = `
+			@keyframes float {
+				0% { transform: translateY(0) rotate(0deg); }
+				100% { transform: translateY(-20px) rotate(5deg); }
+			}
+		`;
+		document.head.appendChild(style);
+	</script>
+
+	<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+		integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+		crossorigin="anonymous"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+		integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+		crossorigin="anonymous"></script>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+		integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+		crossorigin="anonymous"></script>
+	<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+		integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+		crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+		integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+		crossorigin="anonymous"></script>
+
+	<!-- css files -->
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+		integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+	<link href="{{ url_for('static', filename='css/bootstrap.css') }}" rel='stylesheet' type='text/css' />
+	<!-- bootstrap css -->
+	<link href="{{ url_for('static', filename='css/style.css') }}" rel='stylesheet' type='text/css' />
+	<!-- custom css -->
+	<link href="{{ url_for('static', filename='css/font-awesome.min.css') }}" rel="stylesheet"><!-- fontawesome css -->
+	<!-- //css files -->
+
+	<script type="text/JavaScript" src="{{ url_for('static', filename='scripts/cities.js') }}"></script>
+
+	<!-- google fonts -->
+	<link href="//fonts.googleapis.com/css?family=Thasadith:400,400i,700,700i&amp;subset=latin-ext,thai,vietnamese"
+		rel="stylesheet">
+	<!-- //google fonts -->
+</head>
+
+<body>
+
+	<!-- Navigation -->
+	<nav class="navbar navbar-expand-lg navbar-dark bg-dark static-top">
+		<div class="container">
+			<a class="navbar-brand" href="{{ url_for('home') }}">
+				<img src="{{ url_for('static', filename='images/logo.png') }}" style="width: 90px; height: 55px" alt="">
+			</a>
+			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive"
+				aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarResponsive">
+				<ul class="navbar-nav ml-auto">
+					<li class="nav-item active">
+						<a class="nav-link" href="{{ url_for('home') }}">Home
+							<span class="sr-only">(current)</span>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="{{ url_for('crop_recommend') }}">Crop</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="{{ url_for('fertilizer_recommendation') }}">Fertilizer</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="{{ url_for('disease_prediction') }}">Disease</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="{{ url_for('nutrition_predict') }}">Nutrition_Deficiency</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	{% block body %} {% endblock %}
+
+	<!-- footer -->
+	<footer class="text-center py-5">
+		<div class="container py-md-3">
+			<!-- logo -->
+			<h2 class="logo2 text-center">
+				<a href="{{ url_for('home') }}">
+					FarmEasy
+				</a>
+			</h2>
+			<!-- //logo -->
+			<!-- address -->
+			<div class="contact-left-footer mt-4">
+				<p>An Environmental Intelligence Startup</p>
+			</div>
+			<div class="w3l-copy text-center">
+				<p class="text-da">Helping farmers make better decisions with AI</p>
+			</div>
+			<p class="homelogo">
+				<p>Innovative solutions for modern agriculture</p>
+				<p>Precision farming powered by machine learning</p>
+				<p>Sustainable agriculture for the future</p>
+				<p>&copy; 2023 FarmEasy. All rights reserved.</p>
+			</p>
+		</div>
+	</footer>
+	<!-- //footer -->
+
+	<!-- move top icon -->
+	<a href="#home" class="move-top text-center"></a>
+	<!-- //move top icon -->
+</body>
+
+</html>

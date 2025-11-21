@@ -1,0 +1,74 @@
+{% extends 'layout.html' %} {% block body %}
+
+<style>
+  html body {
+    background-color: rgb(206, 206, 228);
+  }
+  
+  .result-card {
+    background: linear-gradient(145deg, #fff8e1, #ffecb3);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 
+      12px 12px 24px rgba(163, 163, 163, 0.6),
+      -12px -12px 24px rgba(255, 255, 255, 0.8),
+      inset 3px 3px 8px rgba(255, 255, 255, 0.3),
+      inset -3px -3px 8px rgba(206, 206, 206, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transform: perspective(1000px) rotateX(5deg);
+    transition: all 0.4s ease;
+    max-width: 800px;
+    margin: 9rem auto;
+  }
+  
+  .result-card:hover {
+    transform: perspective(1000px) rotateX(3deg);
+    box-shadow: 
+      15px 15px 30px rgba(163, 163, 163, 0.7),
+      -15px -15px 30px rgba(255, 255, 255, 0.9);
+  }
+  
+  .result-text {
+    color: #5a4a42;
+    font-size: 22px;
+    line-height: 1.6;
+    text-align: center;
+    padding: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    box-shadow: 
+      inset 3px 3px 5px rgba(0, 0, 0, 0.05),
+      inset -3px -3px 5px rgba(255, 255, 255, 0.5);
+  }
+  
+  .header-decoration {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .header-decoration span {
+    display: inline-block;
+    width: 50px;
+    height: 5px;
+    background: linear-gradient(90deg, #ff9800, #ffc107);
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+</style>
+
+<div class="container py-2 mx-auto my-50 h-10">
+  <div class="row">
+      <div class="col-sm py-2 py-md-3">
+          <div class="result-card">
+              <div class="header-decoration">
+                  <span></span>
+              </div>
+              <p class="result-text">{{ recommendation }}</p>
+          </div>
+      </div>
+  </div>
+</div>
+
+{% endblock %}
